@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    Stories
+{% endblock %}
+
+{% block content %}
+    <section class="stories-page">
+        <div class="stories-page-heading">
+            <span class="section-label">THE STORY COLLECTION</span>
+            <h1>All Stories</h1>
+            <p>
+                Every story has something to say. Take your time, explore, and find one that speaks to you.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for story in stories %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="story-card">
+                        <div class="story-card-image-wrapper">
+                            {% if story.image %}
+                                <div class="story-card-image-bg" style="background-image: url('{{ url_for('static', filename='uploads/' + story.image) }}')"></div>
+                                <img src="{{ url_for('static', filename='uploads/' + story.image) }}" class="story-card-image" alt="{{ story.title }}">
+                            {% else %}
+                                <div class="story-card-image-bg" style="background-image: url('{{ url_for('static', filename='images/storyteller.jpeg') }}')"></div>
+                                <img src="{{ url_for('static', filename='images/storyteller.jpeg') }}" class="story-card-image" alt="{{ story.title }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="story-card-body">
+                            <h3 class="story-card-title">{{ story.title }}</h3>
+                            <p class="story-card-text">{{ story.content | truncate(200) }}</p>
+                            <a href="{{ url_for('get_story_by_slug', slug=story.slug) }}" class="story-card-link">
+                                Read Story <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if total_pages > 1 %}
+            <nav class="stories-pagination" aria-label="Stories pagination">
+                {% if page_number > 1 %}
+                    <a href="{{ url_for('get_all_stories', page=page_number - 1) }}" class="pagination-link pagination-direction">
+                        &larr; Previous
+                    </a>
+                {% endif %}
+
+                <div class="pagination-pages">
+                    {% for i in range(1, total_pages + 1) %}
+                        <a href="{{ url_for('get_all_stories', page=i) }}"
+                           class="pagination-link {% if i == page_number %}active{% endif %}"
+                           {% if i == page_number %}aria-current="page"{% endif %}>
+                            {{ i }}
+                        </a>
+                    {% endfor %}
+                </div>
+
+                {% if page_number < total_pages %}
+                    <a href="{{ url_for('get_all_stories', page=page_number + 1) }}" class="pagination-link pagination-direction">
+                        Next &rarr;
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </section>
+{% endblock %}

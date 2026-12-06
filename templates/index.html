@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block content %}
+    <!-- Welcome Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="hero-label">WELCOME TO MY CORNER</span>
+            <h1>Truth, lies and everything in-between</h1>
+            <p>
+                I write stories: some pulled straight from real life, others dragged out of my imagination. The goal is simple: make you think, make you laugh and make you question whether I’m actually making this stuff up. Spoiler: sometimes I am.
+            </p>
+            <a href="{{ url_for('get_all_stories') }}" class="hero-button">Explore Stories <span>&rarr;</span></a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="{{ url_for('static', filename='images/zeus.png') }}"
+                alt="Zeus"
+            >
+        </div>
+    </section>
+
+    <!-- Latest Stories Section -->
+    <section class="latest-stories-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">FROM THE BLOG</span>
+                <h2>Latest Stories</h2>
+            </div>
+            <a href="{{ url_for('get_all_stories') }}" class="view-all-link">View all stories &rarr;</a>
+        </div>
+
+        <div class="row g-4">
+            {% for story in stories %}
+                <div class="col-12 col-md-6 col-lg-3">
+                    <article class="story-card">
+                        <div class="story-card-image-wrapper">
+                            {% if story.image %}
+                                <div class="story-card-image-bg" style="background-image: url('{{ url_for('static', filename='uploads/' + story.image) }}')"></div>
+                                <img src="{{ url_for('static', filename='uploads/' + story.image) }}" class="story-card-image" alt="{{ story.title }}">
+                            {% else %}
+                                <div class="story-card-image-bg" style="background-image: url('{{ url_for('static', filename='images/storyteller.jpeg') }}')"></div>
+                                <img src="{{ url_for('static', filename='images/storyteller.jpeg') }}" class="story-card-image" alt="{{ story.title }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="story-card-body">
+                            <h3 class="story-card-title">{{ story.title }}</h3>
+                            <p class="story-card-text">{{ story.content | truncate(200) }}</p>
+                            <a href="{{ url_for('get_story_by_slug', slug=story.slug) }}" class="story-card-link">Read Story <span>&rarr;</span></a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

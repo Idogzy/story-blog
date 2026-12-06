@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {{ story.title }}
+{% endblock %}
+
+{% block content %}
+    <article class="single-story">
+        <header class="single-story-header">
+            <a href="{{ url_for('get_all_stories') }}" class="back-to-stories">
+                &larr; Back to Stories
+            </a>
+
+            <span class="section-label">A STORY FROM THE BLOG</span>
+
+            <h1>{{ story.title }}</h1>
+
+            <div class="single-story-meta">
+                <span>By {{ story.author_name }}</span>
+                <span class="meta-divider">•</span>
+                <time>{{ story.created_at }}</time>
+            </div>
+        </header>
+
+        {% if story.image %}
+            <div class="single-story-image-wrapper">
+                <img src="{{ url_for('static', filename='uploads/' + story.image) }}" alt="{{ story.title }}" class="single-story-image">
+            </div>
+        {% else %}
+            <div class="single-story-image-wrapper">
+                <img src="{{ url_for('static', filename='images/storyteller.jpeg') }}" alt="{{ story.title }}" class="single-story-image">
+            </div>
+        {% endif %}
+
+        <div class="single-story-content">
+            {{ story.content }}
+        </div>
+
+        <div class="single-story-footer">
+            <a href="{{ url_for('get_all_stories') }}" class="back-to-stories">
+                &larr; Explore More Stories
+            </a>
+        </div>
+    </article>
+{% endblock %}

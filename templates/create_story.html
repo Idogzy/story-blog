@@ -1,0 +1,59 @@
+
+{% extends "admin_base.html" %}
+
+{% block title %}
+    Create Story
+{% endblock %}
+
+{% block content %}
+    <div class="admin-page-heading">
+        <div>
+            <span class="admin-page-label">CONTENT MANAGEMENT</span>
+            <h1>Create a New Story</h1>
+            <p>Write and publish a new story on your blog.</p>
+        </div>
+    </div>
+
+    <section class="admin-form-section">
+        <form method="POST" enctype="multipart/form-data" class="admin-form">
+            <div class="admin-form-group">
+                <label for="title">Story Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter your story title"
+                    required
+                >
+            </div>
+
+            <div class="admin-form-group">
+                <label for="content">Story Content</label>
+                <textarea
+                    id="content"
+                    name="content"
+                    placeholder="Write your story here..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="admin-form-group">
+                <label for="image">Featured Image</label>
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/*"
+                    required
+                >
+                <small>Choose an image to represent your story.</small>
+            </div>
+
+            <div class="admin-form-actions">
+                <button type="submit" class="admin-primary-button">
+                    Publish Story
+                </button>
+            </div>
+        </form>
+    </section>
+{% endblock %}

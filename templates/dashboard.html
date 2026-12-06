@@ -1,0 +1,135 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+    Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+    <!-- DASHBOARD HEADING -->
+    <section class="dashboard-heading">
+        <h1>Dashboard</h1>
+        <p>Welcome back! Here's an overview of your story blog.</p>
+    </section>
+
+    <!-- DASHBOARD STATISTICS -->
+    <section class="dashboard-stats">
+
+        <article class="admin-card admin-card-purple">
+            <div class="stat-icon">📚</div>
+            <div class="stat-details">
+                <h2>Total Stories</h2>
+                <h3>{{ total_stories }}</h3>
+                <p>All published stories</p>
+            </div>
+        </article>
+
+        <article class="admin-card admin-card-cyan">
+            <div class="stat-icon">📅</div>
+            <div class="stat-details">
+                <h2>Stories This Month</h2>
+                <h3>{{ current_month_stories }}</h3>
+                <p>Published this month</p>
+            </div>
+        </article>
+
+        <article class="admin-card admin-card-pink">
+            <div class="stat-icon">✨</div>
+            <div class="stat-details">
+                <h2>Latest Story</h2>
+
+                {% if recent_story %}
+                    <h3 class="latest-story-title">
+                        {{ recent_story[0]['title'] }}
+                    </h3>
+                    <p>{{ recent_story[0]['created_at'] }}</p>
+                {% else %}
+                    <h3 class="latest-story-title">No stories yet</h3>
+                    <p>Start by creating your first story.</p>
+                {% endif %}
+            </div>
+        </article>
+
+    </section>
+
+    <!-- RECENT STORIES -->
+    <section class="recent-stories-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Recent Stories</h2>
+                <p>Your latest published stories.</p>
+            </div>
+
+            <a href="{{ url_for('manage_stories') }}" class="admin-button">
+                Manage All Stories
+            </a>
+        </div>
+
+        <div class="admin-card table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Slug</th>
+                        <th>Published Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for story in recent_stories %}
+                        <tr>
+                            <td>
+                                <a
+                                    href="{{ url_for('get_story_by_slug', slug=story['slug']) }}"
+                                    class="story-title-link"
+                                    target="_blank"
+                                >
+                                    {{ story['title'] }}
+                                </a>
+                            </td>
+
+                            <td>
+                                <span class="story-slug">
+                                    {{ story['slug'] }}
+                                </span>
+                            </td>
+
+                            <td>{{ story['created_at'] }}</td>
+
+                            <td>
+                                <div class="story-actions">
+                                    <a
+                                        href="{{ url_for('edit_story', story_id=story['id']) }}"
+                                        class="action-edit"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('delete_story', story_id=story['id']) }}"
+                                    >
+                                        <button type="submit" class="action-delete">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="empty-stories">
+                                No stories have been published yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+{% endblock %}

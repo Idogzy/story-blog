@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    About
+{% endblock %}
+
+{% block content %}
+    <section class="about-page">
+        <div class="about-content">
+            <span class="section-label">A LITTLE ABOUT ME</span>
+
+            <h1>Hi, I'm <span>John Idoghor.</span></h1>
+
+            <h2>I build websites by day. I rewrite reality by night.</h2>
+
+            <div class="about-text">
+                <p>
+                    On a typical afternoon, you can find me deep in the matrix—designing sleek interfaces, debugging code, and building digital worlds as a web designer and developer. I make things pretty, and then I make them work.
+                </p>
+
+                <p>
+                    But once the screen glare softens and the code stops running, I transition to my secondary occupation: fabricating entirely new realities.
+                </p>
+
+                <p>
+                    This blog is my creative sandbox. Here, I write stories that range from the deeply personal and realistic to the wildly fictional and absurd. Some of these tales are pulled straight from the everyday chaos of being human, while others are dragged kicking and screaming from the depths of my imagination.
+                </p>
+
+                <p>
+                    My rule is simple: tell a good story, don't take myself too seriously, and never, ever bore you. Half of what you'll read here actually happened. The other half is just me playing god with a keyboard. I'll let you guess which is which.
+                </p>
+
+                <p>
+                    Pull up a chair, grab some coffee, and enjoy the rabbit hole. Just don't ask me to fix your printer.
+                </p>
+            </div>
+
+            <a href="{{ url_for('get_all_stories') }}" class="hero-button">
+                Explore My Stories <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="about-image-wrapper">
+            <div class="about-image-decoration"></div>
+            <img src="{{ url_for('static', filename='images/zeus.png') }}" alt="John Idoghor" class="about-image">
+            <span class="about-image-caption">The mind behind the stories</span>
+        </div>
+    </section>
+{% endblock %}

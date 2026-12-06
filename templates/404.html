@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}
+    404
+{% endblock %}
+
+{% block content %}
+    <h2>404 - Story Not Found</h2>
+    <p>
+        Oops, story not found. <a href="{{ url_for('index') }}">Go back to home</a>
+    </p>
+{% endblock %}
