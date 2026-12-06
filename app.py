@@ -25,7 +25,7 @@ from datetime import datetime
 # Create the Flask application.
 app = Flask(__name__)
 
-app.secret_key = "93242da7696c62615c7a079965932a2b1f1add00e23ceb117e7d5fd969839d38"
+app.secret_key = os.environ["SECRET_KEY"]
 
 app.config['UPLOAD_FOLDER'] = 'static/uploads/'
 
